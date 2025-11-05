@@ -1,0 +1,36 @@
+{
+    "private": true,
+    "name": "repro-app",
+    "version": "1.0.0",
+    "description": "Die zentrale Mitarbeiter-App für Unternehmensprozesse",
+    "license": "UNLICENSED",
+    "type": "module",
+    "scripts": {
+        "dev": "npm install && vite dev",
+        "build": "vite build",
+        "start": "node .output/server/index.mjs",
+        "start-with-env-file": "node --env-file=.env .output/server/index.mjs",
+        "check": "concurrently --kill-others-on-fail -n 'prettier,eslint,typescript,vitest' --pad-prefix 'prettier . --check' 'eslint src' 'tsc' 'vitest'",
+        "check-for-agent": "concurrently --kill-others-on-fail -n 'prettier,eslint,typescript,vitest' --pad-prefix 'prettier . --write --list-different' 'eslint src' 'tsc' 'vitest'",
+        "test": "vitest",
+        "find-unused-code": "knip"
+    },
+    "dependencies": {
+        "@tanstack/react-start": "^1.134.12",
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0"
+    },
+    "devDependencies": {
+        "@tanstack/nitro-v2-vite-plugin": "^1.133.19",
+        "@types/node": "^24.10.0",
+        "@types/react": "^19.2.2",
+        "@types/react-dom": "^19.2.2",
+        "@vitejs/plugin-react": "^5.1.0",
+        "concurrently": "^9.2.1",
+        "eslint": "^9.39.1",
+        "knip": "^5.67.1",
+        "typescript": "^5.9.3",
+        "vite": "^7.1.12",
+        "vitest": "^4.0.6"
+    }
+}
